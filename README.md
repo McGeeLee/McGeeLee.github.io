@@ -32,7 +32,7 @@ Create a Pages project from this repository with these build settings:
 - Node.js version: read automatically from `.node-version`
 
 The repository includes `wrangler.jsonc` as the Pages configuration source of
-truth. The project name is `mcgeelee-blog`; change both that name and the `url`
+truth. The project name is `blog`; change both that name and the `url`
 in `_config.yml` before the first deployment if a different Pages project or
 custom domain will be used.
 
