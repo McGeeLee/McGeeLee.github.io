@@ -9,9 +9,10 @@
   },
   "packageManager": "npm@11.17.0",
   "scripts": {
-    "build": "hexo generate",
+    "build:material": "esbuild frontend/material-web-entry.js --bundle --format=esm --minify --target=es2020 --outfile=source/js/material-web.js",
+    "build": "npm run build:material && hexo generate",
     "clean": "hexo clean",
-    "dev": "hexo server",
+    "dev": "npm run build:material && hexo server",
     "preview": "npm run build && wrangler pages dev public",
     "deploy": "npm run build && wrangler pages deploy public"
   },
@@ -24,6 +25,7 @@
     "hexo-generator-archive": "^2.0.0",
     "hexo-generator-category": "^2.0.0",
     "hexo-generator-index": "^4.0.0",
+    "hexo-generator-search": "^2.4.3",
     "hexo-generator-tag": "^2.0.0",
     "hexo-renderer-ejs": "^2.0.0",
     "hexo-renderer-marked": "^7.0.1",
@@ -32,6 +34,8 @@
     "hexo-wordcount": "^6.0.1"
   },
   "devDependencies": {
+    "@material/web": "^2.5.0",
+    "esbuild": "^0.28.1",
     "wrangler": "^4.125.0"
   }
 }

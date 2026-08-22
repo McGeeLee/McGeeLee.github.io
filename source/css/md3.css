@@ -169,6 +169,67 @@ hr {
     border: 0 !important;
 }
 
+/* Official @material/web components inherit the site's orange M3 color roles. */
+md-filled-button {
+    --md-filled-button-container-color: var(--md-primary);
+    --md-filled-button-container-height: 52px;
+    --md-filled-button-container-shape: 26px;
+    --md-filled-button-hover-state-layer-color: var(--md-on-primary);
+    --md-filled-button-icon-color: var(--md-on-primary);
+    --md-filled-button-label-text-color: var(--md-on-primary);
+    --md-filled-button-label-text-font: inherit;
+    --md-filled-button-label-text-size: 0.9rem;
+    --md-filled-button-label-text-weight: 750;
+    --md-filled-button-pressed-state-layer-color: var(--md-on-primary);
+}
+
+md-outlined-button {
+    --md-outlined-button-container-height: 52px;
+    --md-outlined-button-container-shape: 26px;
+    --md-outlined-button-focus-icon-color: var(--md-on-primary-container);
+    --md-outlined-button-focus-label-text-color: var(--md-on-primary-container);
+    --md-outlined-button-hover-icon-color: var(--md-on-primary-container);
+    --md-outlined-button-hover-label-text-color: var(--md-on-primary-container);
+    --md-outlined-button-hover-state-layer-color: var(--md-on-primary-container);
+    --md-outlined-button-icon-color: var(--md-on-primary-container);
+    --md-outlined-button-label-text-color: var(--md-on-primary-container);
+    --md-outlined-button-label-text-font: inherit;
+    --md-outlined-button-label-text-size: 0.9rem;
+    --md-outlined-button-label-text-weight: 750;
+    --md-outlined-button-outline-color: var(--md-outline);
+    --md-outlined-button-pressed-icon-color: var(--md-on-primary-container);
+    --md-outlined-button-pressed-label-text-color: var(--md-on-primary-container);
+    --md-outlined-button-pressed-outline-color: var(--md-primary);
+    --md-outlined-button-pressed-state-layer-color: var(--md-on-primary-container);
+}
+
+md-icon-button {
+    --md-icon-button-focus-icon-color: var(--md-on-surface);
+    --md-icon-button-hover-icon-color: var(--md-on-surface);
+    --md-icon-button-hover-state-layer-color: var(--md-on-surface);
+    --md-icon-button-icon-color: var(--md-on-surface-variant);
+    --md-icon-button-icon-size: 18px;
+    --md-icon-button-pressed-icon-color: var(--md-on-surface);
+    --md-icon-button-pressed-state-layer-color: var(--md-on-surface);
+    --md-icon-button-state-layer-height: 40px;
+    --md-icon-button-state-layer-shape: 20px;
+    --md-icon-button-state-layer-width: 40px;
+}
+
+md-ripple {
+    --md-ripple-hover-color: var(--md-on-surface);
+    --md-ripple-pressed-color: var(--md-on-surface);
+    border-radius: inherit;
+}
+
+md-filled-button:not(:defined),
+md-outlined-button:not(:defined),
+md-icon-button:not(:defined),
+md-fab:not(:defined),
+md-dialog:not(:defined) {
+    visibility: hidden;
+}
+
 /* Navigation */
 .navbar-fixed {
     height: 88px;
@@ -253,6 +314,8 @@ header .brand-logo .logo-span {
 
 .nav-menu > li > a,
 header .sidenav-trigger {
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -265,6 +328,13 @@ header .sidenav-trigger {
     line-height: 42px;
     border-radius: 22px;
     transition: color 180ms var(--md-motion), background-color 180ms var(--md-motion), transform 180ms var(--md-motion);
+}
+
+.nav-menu > li > md-icon-button {
+    width: 42px;
+    height: 42px;
+    margin: 11px 1px;
+    vertical-align: top;
 }
 
 .nav-menu > li > a:hover,
@@ -306,6 +376,13 @@ header .sidenav-trigger:active {
     margin: 0 !important;
     font-size: 0.9rem;
     line-height: 1;
+}
+
+.nav-menu > li > md-icon-button i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
 }
 
 header .github-corner {
@@ -476,21 +553,21 @@ body.DarkMode .mobile-menu-list a i {
     color: var(--md-on-primary-container);
     background: color-mix(in srgb, var(--md-primary-container) 95%, white 5%);
     border: 1px solid color-mix(in srgb, var(--md-on-primary-container) 14%, transparent);
-    border-radius: 56px 56px 18px 56px;
-    box-shadow: 0 24px 70px rgba(44, 20, 5, 0.24);
+    border-radius: 48px 48px 16px 48px;
+    box-shadow: 0 18px 52px rgba(44, 20, 5, 0.2);
 }
 
 .m3-hero-panel::after {
     position: absolute;
-    right: -22px;
-    bottom: -22px;
-    width: 92px;
-    height: 92px;
+    right: -18px;
+    bottom: -18px;
+    width: 72px;
+    height: 72px;
     content: "";
     background: var(--md-tertiary-container);
-    border: 10px solid color-mix(in srgb, var(--md-surface) 75%, transparent);
-    border-radius: 50% 50% 16px 50%;
-    transform: rotate(12deg);
+    border: 8px solid color-mix(in srgb, var(--md-surface) 82%, transparent);
+    border-radius: 50% 50% 14px 50%;
+    transform: rotate(10deg);
 }
 
 .m3-hero-content {
@@ -510,7 +587,7 @@ body.DarkMode .mobile-menu-list a i {
     letter-spacing: 0.11em;
     text-transform: uppercase;
     background: var(--md-primary);
-    border-radius: 18px 18px 6px 18px;
+    border-radius: 18px;
 }
 
 .bg-cover .m3-hero-content .title,
@@ -566,6 +643,11 @@ body.DarkMode .mobile-menu-list a i {
     border-radius: 26px;
     box-shadow: none;
     transition: transform 180ms var(--md-motion), border-radius 180ms var(--md-motion), box-shadow 180ms var(--md-motion);
+}
+
+.cover-btns md-filled-button,
+.cover-btns md-outlined-button {
+    flex: 0 0 auto;
 }
 
 .m3-hero-panel .cover-btns .m3-primary-action,
@@ -712,7 +794,7 @@ body.DarkMode .archive-container {
     background:
         radial-gradient(circle at 100% 0, var(--md-primary-container) 0 11rem, transparent 11.2rem),
         var(--md-surface-container-lowest);
-    border-radius: 44px 44px 14px 44px;
+    border-radius: 36px;
 }
 
 .index-card .card .card-content {
@@ -791,23 +873,23 @@ body.DarkMode .dream .text {
 .articles .article .card {
     margin: 0;
     overflow: hidden;
-    border-radius: 30px 30px 10px 30px;
+    border-radius: 28px;
     transform: translateY(0);
     transition: transform 260ms var(--md-motion), border-color 260ms var(--md-motion), box-shadow 260ms var(--md-motion);
 }
 
 .articles .article:nth-child(3n + 2) .card {
-    border-radius: 30px 10px 30px 30px;
+    border-radius: 28px;
 }
 
 .articles .article:nth-child(3n + 3) .card {
-    border-radius: 12px 30px 30px 30px;
+    border-radius: 28px;
 }
 
 .articles .article .card:hover {
     border-color: color-mix(in srgb, var(--md-primary) 52%, var(--md-outline-variant));
     box-shadow: var(--md-shadow-2) !important;
-    transform: translateY(-6px);
+    transform: translateY(-2px);
 }
 
 #articles a,
@@ -850,7 +932,7 @@ body.DarkMode .dream .text {
 
 .articles .card:hover .card-image img {
     filter: saturate(1.08) contrast(1.03);
-    transform: scale(1.045);
+    transform: scale(1.025);
 }
 
 .articles article .card .card-content,
@@ -930,13 +1012,12 @@ body.DarkMode .dream .text {
     font-weight: 780 !important;
     background: var(--md-primary-container);
     border-radius: 20px;
-    transition: gap 180ms var(--md-motion), border-radius 180ms var(--md-motion), background-color 180ms var(--md-motion);
+    transition: background-color 180ms var(--md-motion), box-shadow 180ms var(--md-motion);
 }
 
 .m3-read-more:hover {
-    gap: 15px;
     background: color-mix(in srgb, var(--md-primary-container) 84%, var(--md-primary));
-    border-radius: 8px 20px 20px 20px;
+    box-shadow: var(--md-shadow-1);
 }
 
 .articles article .card .card-action,
@@ -1032,20 +1113,21 @@ span.bg-color {
     transform: translateY(-2px);
 }
 
-/* Material 3 tabs: 48px targets, selected container and clear focus state. */
+/* Material 3 tabs use a state layer and the canonical underline indicator. */
 .tabs,
 body.DarkMode .tabs {
     display: flex;
     align-items: center;
     height: 56px;
-    gap: 4px;
-    padding: 6px;
+    gap: 0;
+    padding: 4px 8px 0;
     overflow-x: auto;
     overflow-y: hidden;
     color: var(--md-on-surface-variant);
-    background: var(--md-surface-container);
-    border: 1px solid var(--md-outline-variant);
-    border-radius: 28px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--md-outline-variant);
+    border-radius: 0;
     scrollbar-width: none;
 }
 
@@ -1080,25 +1162,26 @@ body.DarkMode .tabs .tab a {
 .tabs .tab a:hover,
 .tabs .tab a:focus-visible {
     color: var(--md-on-surface) !important;
-    background: var(--md-surface-container-highest) !important;
+    background: color-mix(in srgb, var(--md-on-surface) 8%, transparent) !important;
 }
 
 .tabs .tab a.active,
 body.DarkMode .tabs .tab a.active {
-    color: var(--md-on-primary-container) !important;
-    background: var(--md-primary-container) !important;
-    border-radius: 14px 22px 22px 22px;
+    color: var(--md-primary) !important;
+    background: transparent !important;
+    border-radius: 22px;
 }
 
 .tabs .tab a.active::after {
     position: absolute;
-    right: 22px;
-    bottom: 3px;
-    left: 22px;
+    bottom: -4px;
+    left: 50%;
+    width: 32px;
     height: 3px;
     content: "";
     background: var(--md-primary);
     border-radius: 3px 3px 0 0;
+    transform: translateX(-50%);
 }
 
 .tabs .indicator {
@@ -1468,14 +1551,44 @@ body.DarkMode .modal {
     backdrop-filter: blur(4px);
 }
 
-#searchModal .modal-content {
-    padding: clamp(24px, 5vw, 42px);
+#searchDialog {
+    width: min(720px, calc(100vw - 32px));
+    max-width: min(720px, calc(100vw - 32px));
+    max-height: min(760px, calc(100svh - 48px));
+    --md-dialog-container-color: var(--md-surface-container-high);
+    --md-dialog-container-shape: 32px;
+    --md-dialog-headline-color: var(--md-on-surface);
+    --md-dialog-headline-font: inherit;
+    --md-dialog-headline-size: 1.5rem;
+    --md-dialog-headline-weight: 800;
+    --md-dialog-supporting-text-color: var(--md-on-surface-variant);
+    --md-dialog-supporting-text-font: inherit;
 }
 
-#searchModal,
-body.DarkMode #searchModal {
-    height: auto;
-    min-height: 0;
+.m3-search-content {
+    width: min(672px, calc(100vw - 80px));
+}
+
+#searchInput {
+    width: 100%;
+    --md-outlined-text-field-caret-color: var(--md-primary);
+    --md-outlined-text-field-container-shape: 18px;
+    --md-outlined-text-field-focus-caret-color: var(--md-primary);
+    --md-outlined-text-field-focus-input-text-color: var(--md-on-surface);
+    --md-outlined-text-field-focus-label-text-color: var(--md-primary);
+    --md-outlined-text-field-focus-leading-icon-color: var(--md-primary);
+    --md-outlined-text-field-focus-outline-color: var(--md-primary);
+    --md-outlined-text-field-hover-input-text-color: var(--md-on-surface);
+    --md-outlined-text-field-hover-label-text-color: var(--md-on-surface-variant);
+    --md-outlined-text-field-hover-leading-icon-color: var(--md-on-surface-variant);
+    --md-outlined-text-field-hover-outline-color: var(--md-on-surface);
+    --md-outlined-text-field-input-text-color: var(--md-on-surface);
+    --md-outlined-text-field-input-text-font: inherit;
+    --md-outlined-text-field-input-text-placeholder-color: var(--md-on-surface-variant);
+    --md-outlined-text-field-label-text-color: var(--md-on-surface-variant);
+    --md-outlined-text-field-label-text-font: inherit;
+    --md-outlined-text-field-leading-icon-color: var(--md-on-surface-variant);
+    --md-outlined-text-field-outline-color: var(--md-outline);
 }
 
 #searchResult {
@@ -1501,13 +1614,9 @@ body.DarkMode .search-header .title {
     position: absolute;
     top: -8px;
     right: 0;
-    width: 44px;
-    height: 44px;
-    color: var(--md-on-surface-variant);
-    background: var(--md-surface-container-highest);
-    border: 0;
-    border-radius: 50%;
-    cursor: pointer;
+    width: 48px;
+    height: 48px;
+    margin-left: auto;
 }
 
 input:not([type]),
@@ -1611,6 +1720,19 @@ body.DarkMode .progress-bar {
 .top-scroll .btn-floating {
     width: 56px;
     height: 56px;
+}
+
+.top-scroll md-fab {
+    --md-fab-container-color: var(--md-primary-container);
+    --md-fab-container-shape: 18px;
+    --md-fab-focus-icon-color: var(--md-on-primary-container);
+    --md-fab-hover-icon-color: var(--md-on-primary-container);
+    --md-fab-hover-state-layer-color: var(--md-on-primary-container);
+    --md-fab-icon-color: var(--md-on-primary-container);
+    --md-fab-pressed-icon-color: var(--md-on-primary-container);
+    --md-fab-pressed-state-layer-color: var(--md-on-primary-container);
+    --md-fab-small-container-height: 56px;
+    --md-fab-small-container-width: 56px;
 }
 
 .top-scroll .btn-floating i {
@@ -1747,6 +1869,16 @@ body.DarkMode .stars-con {
         border-radius: 24px;
     }
 
+    .nav-menu > li > md-icon-button {
+        display: flex;
+        width: 100%;
+        height: 48px;
+        margin: 2px 0;
+        --md-icon-button-state-layer-height: 40px;
+        --md-icon-button-state-layer-shape: 20px;
+        --md-icon-button-state-layer-width: 40px;
+    }
+
     .nav-menu > li > a i {
         width: 24px;
         height: 24px !important;
@@ -1759,14 +1891,29 @@ body.DarkMode .stars-con {
         display: none;
     }
 
+    .nav-menu > .m3-nav-active > a,
+    .nav-menu > .m3-nav-active > a:hover,
+    .nav-menu > .m3-nav-active > a:focus-visible {
+        color: var(--md-primary) !important;
+        background: transparent;
+    }
+
     .nav-menu > .m3-nav-active > a::after {
-        top: 12px;
-        right: auto;
-        bottom: 12px;
-        left: 3px;
-        width: 4px;
+        z-index: 0;
+        top: 8px;
+        right: 0;
+        bottom: 8px;
+        left: 0;
+        width: auto;
         height: auto;
-        border-radius: 0 4px 4px 0;
+        background: var(--md-primary-container);
+        border-radius: 20px;
+    }
+
+    .nav-menu > .m3-nav-active > a i {
+        position: relative;
+        z-index: 1;
+        color: var(--md-primary);
     }
 
     .pd-header,
@@ -1920,6 +2067,12 @@ body.DarkMode .stars-con {
         height: 48px;
         padding: 0 18px;
         line-height: 48px;
+    }
+
+    .m3-hero-panel .cover-btns md-filled-button,
+    .m3-hero-panel .cover-btns md-outlined-button {
+        --md-filled-button-container-height: 48px;
+        --md-outlined-button-container-height: 48px;
     }
 
     .m3-hero-panel .cover-social-link {
