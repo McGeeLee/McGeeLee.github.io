@@ -54,7 +54,6 @@ function makeHeader(policy, extraDirectives, scriptOrigins = []) {
     "object-src 'none'",
     "form-action 'self'",
     "frame-ancestors 'self'",
-    "frame-src 'none'",
     ...extraDirectives,
   ];
   const header = `  Content-Security-Policy: ${directives.join('; ')}`;
@@ -66,16 +65,18 @@ await collectPages(output);
 
 const blogHeader = makeHeader(blog, [
   "base-uri 'self'",
+  "frame-src https://captcha.gtimg.com/static/template/",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "media-src 'self' https:",
   "connect-src 'self' https://api.i-meto.com/meting/api",
 ], [
   'https://ssl.captcha.qq.com/TCaptcha.js',
+  'https://captcha.gtimg.com/static/',
   'https://zz.bdstatic.com/linksubmit/push.js',
   'https://busuanzi.ibruce.info/busuanzi',
 ]);
-const quizHeader = makeHeader(quiz, ["base-uri 'none'", "img-src 'self' data: blob:"]);
+const quizHeader = makeHeader(quiz, ["base-uri 'none'", "frame-src 'none'", "img-src 'self' data: blob:"]);
 const template = await readFile('source/_headers', 'utf8');
 if (!/^\/\*$/m.test(template)) throw new Error('Expected a global rule in the Pages headers template.');
 const headers = template.replace(/^\/\*$/m, `/*\n${blogHeader}`);
