@@ -5,6 +5,11 @@ import { parse } from 'parse5';
 
 const output = 'public';
 const quizPath = 'WebSBTI';
+// Cloudflare injects the same-zone analytics script after the static build.
+const analyticsScripts = [
+  'https://static.cloudflareinsights.com/beacon.min.js',
+  'https://static.cloudflareinsights.com/beacon.min.js/',
+];
 const blog = { scripts: new Set(), handlers: new Set(['navToReprintStatement()']) };
 const quiz = { scripts: new Set(), handlers: new Set() };
 
@@ -43,17 +48,18 @@ function hashes(values) {
   return [...values].map(value => `'sha256-${createHash('sha256').update(value, 'utf8').digest('base64')}'`).sort();
 }
 
-function makeHeader(policy, extraDirectives, scriptOrigins = []) {
+function makeHeader(policy, extraDirectives, additionalScriptSources = []) {
   if (!policy.scripts.size) throw new Error('Static export did not contain the expected inline scripts.');
   const attrSources = policy.handlers.size ? ["'unsafe-hashes'", ...hashes(policy.handlers)] : ["'none'"];
   const directives = [
     "default-src 'self'",
-    `script-src ${["'self'", ...hashes(policy.scripts), ...scriptOrigins].join(' ')}`,
+    `script-src ${["'self'", ...hashes(policy.scripts), ...analyticsScripts, ...additionalScriptSources].join(' ')}`,
     `script-src-attr ${attrSources.join(' ')}`,
     "style-src 'self' 'unsafe-inline'",
     "object-src 'none'",
     "form-action 'self'",
     "frame-ancestors 'self'",
+    "frame-src 'none'",
     ...extraDirectives,
   ];
   const header = `  Content-Security-Policy: ${directives.join('; ')}`;
@@ -65,18 +71,19 @@ await collectPages(output);
 
 const blogHeader = makeHeader(blog, [
   "base-uri 'self'",
-  "frame-src https://captcha.gtimg.com/static/template/",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "media-src 'self' https:",
   "connect-src 'self' https://api.i-meto.com/meting/api",
 ], [
-  'https://ssl.captcha.qq.com/TCaptcha.js',
-  'https://captcha.gtimg.com/static/',
   'https://zz.bdstatic.com/linksubmit/push.js',
   'https://busuanzi.ibruce.info/busuanzi',
 ]);
-const quizHeader = makeHeader(quiz, ["base-uri 'none'", "frame-src 'none'", "img-src 'self' data: blob:"]);
+const quizHeader = makeHeader(quiz, [
+  "base-uri 'none'",
+  "img-src 'self' data: blob:",
+  "connect-src 'self'",
+]);
 const template = await readFile('source/_headers', 'utf8');
 if (!/^\/\*$/m.test(template)) throw new Error('Expected a global rule in the Pages headers template.');
 const headers = template.replace(/^\/\*$/m, `/*\n${blogHeader}`);
