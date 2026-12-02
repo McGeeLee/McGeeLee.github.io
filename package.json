@@ -10,7 +10,7 @@
   "packageManager": "npm@11.17.0",
   "scripts": {
     "build:material": "esbuild frontend/material-web-entry.js --bundle --format=esm --minify --target=es2020 --outfile=source/js/material-web.js",
-    "build": "npm run build:material && hexo generate",
+    "build": "npm run build:material && hexo generate && node tools/secure-export.mjs",
     "clean": "hexo clean",
     "dev": "npm run build:material && hexo server",
     "preview": "npm run build && wrangler pages dev public",
@@ -36,6 +36,7 @@
   "devDependencies": {
     "@material/web": "^2.5.0",
     "esbuild": "^0.28.1",
+    "parse5": "7.3.0",
     "wrangler": "^4.125.0"
   }
 }

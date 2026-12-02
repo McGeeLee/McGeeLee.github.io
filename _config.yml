@@ -112,6 +112,11 @@ ignore:
 ## Themes: https://hexo.io/themes/
 theme: hexo-theme-matery
 
+# Valine comments are disabled and the bundled CAPTCHA has a placeholder App ID.
+theme_config:
+  tcaptcha:
+    enable: false
+
 # encrypt plugin
 encrypt:
   enable: true
